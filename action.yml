@@ -1,0 +1,60 @@
+
+name: PR Describer
+description: Automatically generates GitHub PR descriptions using Gemini
+
+inputs:
+  gemini-api-key:
+    description: Gemini API key
+    required: true
+
+  github-token:
+    description: GitHub token
+    required: true
+
+  base-branch:
+    description: Pull request base branch
+    required: true
+
+  head-branch:
+    description: Pull request head branch
+    required: true
+
+  pr-number:
+    description: Pull request number
+    required: true
+
+  repository-owner:
+    description: GitHub repository owner
+    required: true
+
+  repository-name:
+    description: GitHub repository name
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v6
+
+    - name: Install dependencies
+      shell: bash
+      run: uv sync --project "$GITHUB_ACTION_PATH"
+
+    - name: Generate and publish PR description
+      shell: bash
+      env:
+        GEMINI_API_KEY: ${{ inputs.gemini-api-key }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        uv run --project "$GITHUB_ACTION_PATH" python -m pr_describer.main \
+          "${{ inputs.base-branch }}" \
+          "${{ inputs.head-branch }}" \
+          "${{ inputs.pr-number }}" \
+          "${{ inputs.repository-owner }}" \
+          "${{ inputs.repository-name }}"
