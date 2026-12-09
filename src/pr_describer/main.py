@@ -14,15 +14,12 @@ def main():
 
     parser.add_argument("base_branch", help="Base branch name")
     parser.add_argument("head_branch", help="Head branch name")
-    parser.add_argument(
-    "pr_number",
-    type=int,
-    help="GitHub Pull Request number"
-  )
+    parser.add_argument("pr_number", type=int, help="GitHub Pull Request number")
     parser.add_argument("owner", help="GitHub repository owner")
     parser.add_argument("repo_name", help="GitHub repository name")
 
     args = parser.parse_args()
+
     github_token = os.getenv("GITHUB_TOKEN")
 
     if not github_token:
@@ -31,8 +28,11 @@ def main():
     diff = get_diff(args.base_branch, args.head_branch)
 
     print("Generating PR description...\n")
+
     description = generate_pr_description(diff)
+
     print("Generated PR Description:\n")
+    print(description)
 
     update_pr_description(
         token=github_token,
@@ -42,8 +42,7 @@ def main():
         description=description,
     )
 
-    print("GitHub PR description updated successfully!")  
-    print(description)
+    print("\nGitHub PR description updated successfully!")
 
 
 if __name__ == "__main__":
