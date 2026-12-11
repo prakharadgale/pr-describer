@@ -9,7 +9,7 @@ from pr_describer.services.github_service import update_pr_description
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate a GitHub PR description using Gemini."
+			description="Generate a GitHub PR description using Gemini."
     )
 
     parser.add_argument("base_branch", help="Base branch name")
@@ -23,27 +23,24 @@ def main():
     github_token = os.getenv("GITHUB_TOKEN")
 
     if not github_token:
-        raise ValueError("GITHUB_TOKEN is missing")
+			raise ValueError("GITHUB_TOKEN is missing")
 
     diff = get_diff(args.base_branch, args.head_branch)
 
     print("Generating PR description...\n")
-
     description = generate_pr_description(diff)
-
     print("Generated PR Description:\n")
-    print(description)
 
     update_pr_description(
-        token=github_token,
-        owner=args.owner,
-        repo_name=args.repo_name,
-        pr_number=args.pr_number,
-        description=description,
+			token=github_token,
+			owner=args.owner,
+			repo_name=args.repo_name,
+			pr_number=args.pr_number,
+			description=description,
     )
 
     print("\nGitHub PR description updated successfully!")
 
 
 if __name__ == "__main__":
-    main()
+	main()
